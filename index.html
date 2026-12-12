@@ -720,9 +720,9 @@ const DB = {
     }
     return this.feedPromise;
   },
-  async homeData() {
-    if (this.home) return this.home;
-    this.home = await this.get('data/home.json');
+  async homeData(force) {
+    if (this.home && !force) return this.home;
+    this.home = await this.get('data/home.json?t=' + Date.now());
     return this.home;
   }
 };
@@ -735,7 +735,8 @@ const slim = a => {
 async function resolveApi(path) {
   const [route, qs] = path.split('?');
   const q = new URLSearchParams(qs || '');
-  if (route === 'load' || route === 'home') return DB.homeData();
+  if (route === 'load') return DB.homeData();
+  if (route === 'home') return DB.homeData(true);
   if (route === 'markets' || route === 'market') {
     const m = await DB.get('data/market.json');
     const feed = await DB.loadFeed();
