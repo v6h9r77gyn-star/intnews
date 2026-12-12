@@ -648,8 +648,8 @@ footer .cr{margin-left:auto;padding-left:8px}
           <div class="news-hd">
             <h2>뉴스</h2>
             <span class="sortsel"><select id="sortSel">
-              <option value="latest">최신순</option>
               <option value="important">주요순</option>
+              <option value="latest">최신순</option>
             </select><span id="sortChev" style="color:var(--muted)"></span></span>
             <button class="ico" id="refreshBtn" aria-label="목록 새로고침"></button>
             <button class="ico" id="searchBtn2" aria-label="검색"></button>
@@ -678,6 +678,7 @@ footer .cr{margin-left:auto;padding-left:8px}
   <a href="#/saved">저장한 기사</a>
   <a href="https://github.com/v6h9r77gyn-star/intnews" target="_blank" rel="noopener">GitHub</a>
   <span class="cr">INTnews · 1차 출처 RSS와 공개 데이터로 만든 개인 뉴스 데스크. 기사 전문은 원문에서.</span>
+  <span class="cr mono" id="dataTime" style="color:var(--muted)"></span>
 </footer>
 
 <div class="sheet-wrap" id="sheetWrap"><div class="bg" id="sheetBg"></div>
@@ -759,7 +760,9 @@ async function resolveApi(path) {
     }
     if (theme) items = items.filter(a => (a.tags || []).includes(theme) || a.title.includes(theme));
     if (sort === 'important') {
-      items.sort((a, b) => (b.breaking ? 1 : 0) - (a.breaking ? 1 : 0) || (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+      const dom = ['서울', '대한민국', '부산', '인천', '대구', '광주', '대전', '울산', '수원'];
+      const w = a => (a.locationName && !dom.includes(a.locationName) ? 2 : 0) + (a.breaking ? 1 : 0);
+      items.sort((a, b) => w(b) - w(a) || (b.publishedAt || '').localeCompare(a.publishedAt || ''));
     } else {
       items.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
     }
@@ -941,7 +944,7 @@ function coverArt(seed, cat, w = 320, h = 220) {
 const S = {
   data: null,
   cat: 'all',
-  sort: 'latest',
+  sort: 'important',
   themes: [],
   themeSel: [],
   feed: [],
@@ -1705,11 +1708,8 @@ async function renderMarkets() {
   page.innerHTML = `
     <div class="ph"><h1>글로벌 금융 대시보드</h1>
       <p>CNBC 시세와 공개 경제 캘린더로 금리·원자재·환율·지표를 한 흐름으로 확인합니다.</p>
-      <div class="qbtns">
-        <button class="qbtn">${ic('trend', 15)} 전체 히트맵</button>
-        <button class="qbtn">${ic('bond', 15)} 채권</button>
-        <button class="qbtn">${ic('calendar', 15)} 전체 캘린더</button>
-        <button class="qbtn">${ic('clock', 15)} 시장 개장 시간</button>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-bottom:14px">
+        ${ic('clock', 14)} 갱신 ${esc((MKT.updatedAt || '').slice(5, 16).replace('T', ' '))} KST · CNBC · CoinGecko · ForexFactory
       </div>
     </div>
     <div class="sec-t">${ic('calendar', 17)} 글로벌 캘린더</div>
@@ -1732,6 +1732,14 @@ async function renderMarkets() {
     <div style="font-size:12px;color:var(--fg2);margin:10px 0 4px;font-weight:700">${Number(todayStr.slice(5, 7))}.${Number(todayStr.slice(8))} 이벤트</div>
     <div style="font-size:11.5px;color:var(--muted)">${todayEvents.length ? todayEvents.map(e => `· ${esc(e.title)}`).join('<br>') : '이 날짜에는 등록된 주요 이벤트가 없습니다.'}</div>
 
+    <div class="sec-t">다음 주요 일정</div>
+    <div class="list">${cal.filter(e => e.importance >= 2 && e.date >= todayStr).slice(0, 14).map(e => `
+      <div class="row"><div class="row-main">
+        <div class="cat">${esc(e.date.slice(5).replace('-', '.'))} ${esc(e.time)} · ${'★'.repeat(Math.min(3, e.importance))}</div>
+        <h4>${esc(e.title)}</h4>
+        <div class="meta"><span>${[e.forecast ? '예상 ' + e.forecast : '', e.previous ? '이전 ' + e.previous : ''].filter(Boolean).join(' · ') || '발표 예정'}</span></div>
+      </div></div>`).join('') || '<div class="note">예정된 주요 일정이 없습니다.</div>'}</div>
+
     <div class="sec-t">핵심 경제 지표 <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:500">최근 관측 ${(flat[0] && flat[0].asOf) || ''}</span></div>
     <div class="idx">
       ${flat.slice(0, 14).map(r => `<div class="idx-c">
@@ -1753,7 +1761,7 @@ async function renderMarkets() {
     <div class="sec-t">경제 뉴스 <span class="more">더 보기</span></div>
     <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">수집한 경제·금융 기사를 최신순으로 봅니다.</div>
     <div class="list">${(MKT.marketNews || []).map(a => feedRowHTML(a)).join('')}</div>`;
-  $$('#marketsPage .qbtn').forEach(b => b.onclick = () => { $('#marketsPage').closest('.scroll').scrollTo({ top: 0, behavior: 'smooth' }); });
+
 }
 
 /* ── 인사이트 ─────────────────────────────────────────── */
@@ -1772,7 +1780,7 @@ async function renderInsight() {
     <div class="sec-t">${ic('building', 17)} Numbeo · 뉴욕 100 기준</div>
     <div style="font-size:15px;font-weight:800;margin-bottom:4px">주요 도시 생활비 비교</div>
     <div style="font-size:11.5px;color:var(--fg2);line-height:1.6;margin-bottom:10px">뉴욕 100 기준의 상대 지수입니다. 생활비가 높아도 현지 소득이 높으면 구매력은 다르게 나타날 수 있습니다.</div>
-    <div style="margin-bottom:10px"><span style="font-size:11.5px;font-weight:700;color:var(--blue)">전체 도시 비교 →</span></div>
+    <div style="margin-bottom:10px"><a href="https://www.numbeo.com/cost-of-living/rankings_current.jsp" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:700;color:var(--blue)">전체 도시 비교 →</a></div>
     <div class="citygrid">
       ${(d.cities || []).map(c => `<div class="city">
         <div class="h"><b>${esc(c.name)}</b><span>${esc(c.country)}</span></div>
@@ -1930,6 +1938,7 @@ async function refreshHome() {
     if (!d || !d.feed) return;
     S.data = d; S.lastLoad = Date.now();
     startBreaking(); startTicker(); renderHomeAll(); renderLegend();
+    if (d.generatedAt) $('#dataTime').textContent = '데이터 ' + agoText(d.generatedAt) + ' 갱신';
   } catch (e) {}
 }
 
@@ -1946,10 +1955,12 @@ function init() {
   if (boot && boot.feed) {
     S.data = boot;
     startBreaking(); startTicker(); renderHomeAll(); renderLegend();
+    if (d.generatedAt) $('#dataTime').textContent = '데이터 ' + agoText(d.generatedAt) + ' 갱신';
   } else {
     fetch('api/load').then(r => r.json()).then(d => {
       S.data = d; S.lastLoad = Date.now();
       startBreaking(); startTicker(); renderHomeAll(); renderLegend();
+      if (d.generatedAt) $('#dataTime').textContent = '데이터 ' + agoText(d.generatedAt) + ' 갱신';
     }).catch(() => {
       $('#featStrip').innerHTML = '<div class="empty">뉴스를 불러오지 못했습니다.</div>';
     });

@@ -170,7 +170,7 @@ def fetch_json(url, timeout=18):
 # 텍스트 정리
 # ──────────────────────────────────────────────────────────────
 TAG_RE = re.compile(r"<[^>]+>")
-WIRE_PREFIX = re.compile(r"^\s*[（(]?[가-힣]{2,12}\s*[=＝]\s*[^)]{0,20}[)）]?\s*[가-힣]{2,5}\s*기자\s*[=＝]\s*")
+WIRE_PREFIX = re.compile(r"^\s*[（(]?[가-힣]{2,12}\s*[=＝]\s*[^)]{0,20}[)）]?\s*[가-힣]{2,5}\s*(?:기자|특파원|통신원)\s*[=＝]\s*")
 
 
 def dehtml(text):
@@ -186,7 +186,8 @@ def dehtml(text):
 def clean_wire(text):
     t = dehtml(text)
     t = WIRE_PREFIX.sub("", t)
-    t = re.sub(r"\([^)]{0,14}=[^)]{0,14}\)\s*[^=]{0,20}기자\s*=\s*", "", t)
+    t = re.sub(r"\([^)]{0,16}=[^)]{0,16}\)\s*[^=]{0,20}(?:기자|특파원|통신원)\s*=\s*", "", t)
+    t = re.sub(r"^[（(][^)）]{2,20}[)）]\s*", "", t)
     t = re.sub(r"^[\s▶▲◆■●△▽※*]+", "", t)
     t = re.sub(r"\s*(무단 전재|재배포 금지|AI 학습 및 활용 금지).*$", "", t)
     return t.strip()
@@ -415,6 +416,10 @@ def classify(text, beat):
         scores["economy"] += 1
     if beat == "world" and scores["diplomacy"] > 0:
         scores["diplomacy"] += 1
+    zones = ("가자", "이스라엘", "우크라이나", "러시아", "시리아", "예멘", "레바논", "이란", "수단", "미얀마")
+    acts = ("공격", "폭격", "사망", "피격", "충돌", "전투", "미사일", "드론", "공습", "사상", "교전", "포격")
+    if any(z in text for z in zones) and any(x in text for x in acts):
+        scores["conflict"] += 3
     # 확실한 신호가 있는 분야를 먼저 본다
     for strong, need in (("disaster", 3), ("conflict", 2), ("sports", 3), ("economy", 3), ("diplomacy", 4)):
         if scores[strong] >= need:
@@ -597,13 +602,65 @@ def build_articles():
         if not dup:
             kept.append(a)
     articles = kept[:420]
-    log(f"  · 기사 {len(articles)}건 정리")
+    enrich_summaries(articles)
+    filled = sum(1 for a in articles if not a["summary"])
+    log(f"  · 기사 {len(articles)}건 정리 (요약 없음 {filled}건)")
     return articles
 
 
 # ──────────────────────────────────────────────────────────────
 # 지진 (USGS)
 # ──────────────────────────────────────────────────────────────
+
+def enrich_summaries(articles, limit=24):
+    """RSS 설명이 빈 기사는 원문 페이지의 og:description 으로 요약을 채운다."""
+    try:
+        cache = json.loads(SUMMARY_CACHE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    todo = []
+    for a in articles:
+        if a["summary"] or a["lang"] != "ko":
+            continue
+        hit = cache.get(a["link"])
+        if hit:
+            a["summary"] = hit
+            a["paragraphs"] = [hit]
+        elif len(todo) < limit:
+            todo.append(a)
+
+    def one(a):
+        try:
+            page = http_get(a["link"], timeout=9, retries=0).decode("utf-8", "replace")
+            for pat in (
+                r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
+                r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
+            ):
+                m = re.search(pat, page, re.I)
+                if m:
+                    text = clean_wire(html.unescape(m.group(1)))
+                    if len(text) > 20:
+                        return a, text
+        except Exception:  # noqa: BLE001
+            return None
+        return None
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            for res in ex.map(one, todo):
+                if not res:
+                    continue
+                a, text = res
+                cache[a["link"]] = text
+                a["summary"] = text
+                a["paragraphs"] = [text]
+        try:
+            SUMMARY_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+
+
 def build_quakes():
     log("[2/6] 지진·재난 데이터")
     out = []
@@ -917,6 +974,8 @@ def nasdaq_calendar():
                 )
     return out
 
+
+SUMMARY_CACHE = DATA / "summary-cache.json"
 
 CAL_PATH = DATA / "calendar-cache.json"
 
@@ -1364,13 +1423,25 @@ def main():
             featured.append(a)
 
     themes = []
-    for s in stories:
-        if s["title"] not in themes:
-            themes.append(s["title"])
-    for a in articles[:80]:
+    weak = {"경찰", "구속", "기소", "소송", "재판", "판결", "피해", "사상", "부상", "구조", "복구",
+            "대피", "실종", "검찰", "국회", "정부", "대통령", "선거", "투표", "개표"}
+
+    def add_theme(t):
+        if not t or t in weak or len(t) > 12 or t in themes:
+            return
+        if any(x != t and x.startswith(t + " · ") for x in themes):
+            return
+        themes.append(t)
+
+    for st in stories:
+        add_theme(st["title"])
+    for a in articles[:90]:
         for t in a["tags"]:
-            if len(t) <= 10 and t not in themes:
-                themes.append(t)
+            add_theme(t)
+            if len(themes) >= 12:
+                break
+        if len(themes) >= 12:
+            break
     themes = themes[:12]
 
     home = {
