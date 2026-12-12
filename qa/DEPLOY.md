@@ -1,9 +1,12 @@
 # INTnews 배포 메모 (다음 실행용)
 
-## 현재 상태 (2026-12-12 23:4x KST)
-- 저장소 `v6h9r77gyn-star/intnews` (public) 생성됨, `main` 브랜치 푸시 완료 (4 커밋, HEAD `4874ed1`)
-  - `https://github.com/v6h9r77gyn-star/intnews` — index.html, worldmap.js, favicon.svg, data/, scripts/, qa/
-- **`.github/workflows/update-news.yml` 는 아직 원격에 없음.**
+## 현재 상태 (2026-12-12 23:5x KST) — 라이브 운영 중
+- **라이브: https://v6h9r77gyn-star.github.io/intnews/** (HTTP 200, HTTPS 강제)
+- 저장소 `https://github.com/v6h9r77gyn-star/intnews` (public, `main`, HEAD `14cc3cb`)
+- Pages: **`build_type: legacy`, source `main /`** — push 할 때마다 자동 재빌드 (워크플로 불필요)
+- 데이터: 2026-12-12 23:33 KST 수집분 라이브 반영 (기사 304 · 지도 149 · 일정 236 · 콘솔 오류 0)
+- 갱신 방법(현재): `python3 scripts/update_feeds.py` → `git add data && git commit && git push` (약 40초 소요)
+- **`.github/workflows/update-news.yml` 는 아직 원격에 없음** (30분 크론은 미가동).
   - GitHub App(Pickle)에 `workflows` 권한이 없어 push 거부됨:
     `refusing to allow a GitHub App to create or update workflow ... without workflows permission`
   - REST contents API 로도 403 `Resource not accessible by integration`
