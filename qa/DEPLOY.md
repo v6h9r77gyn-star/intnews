@@ -112,3 +112,12 @@ cd /workspace/_serve && LD_LIBRARY_PATH=/workspace/.libs/x/usr/lib/x86_64-linux-
 LD_LIBRARY_PATH=/workspace/.libs/x/usr/lib/x86_64-linux-gnu \
   python3 qa/local_check.py https://v6h9r77gyn-star.github.io/intnews/
 ```
+
+## 운영자 칼럼 (2026-12-12 추가)
+- `data/columns.json` 하나로 관리: `operator`(소개 배너) + `columns[]`(칼럼).
+- 화면: `#/columns` 목록(운영자 배너 · 대표 칼럼 · 칼럼 더 보기) / `#/columns/<slug>` 상세(인용구 · 본문 · 저장 · 공유 · 주소 복사 · 다음 칼럼).
+- 진입: ☰ 서랍 `운영자 칼럼`, 헤더 우측 `칼럼` 필, 푸터 `운영자 칼럼`.
+- 수집 스크립트는 정해진 파일만 write 하므로 `data/columns.json`은 30분 크론에도 그대로 배포된다(`cp -r data _site/data`).
+- 새 칼럼 추가: `columns` 배열에 `{slug,title,subtitle,author,role,publishedAt,category,tags,readMinutes,featured,quote,paragraphs[]}` 추가.
+- 점검: `python3 qa/columns_check.py <URL>` — 목록/상세/저장 유지/라이트/가로 넘침/콘솔 오류.
+- 첫 배포: 커밋 `326d276`, 워크플로 런 `48987409313` (success).
