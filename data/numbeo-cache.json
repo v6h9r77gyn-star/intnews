@@ -1,0 +1,20 @@
+{
+  "asOf": "2026년 12월 12일",
+  "source": "Numbeo (Current Cost of Living Index by City)",
+  "url": "https://www.numbeo.com/cost-of-living/rankings_current.jsp",
+  "cities": [
+    {"name": "서울", "country": "대한민국", "cost": "75.5", "rent": "27.8", "power": "142.3"},
+    {"name": "뉴욕", "country": "미국", "cost": "100.0", "rent": "100.0", "power": "100.0"},
+    {"name": "도쿄", "country": "일본", "cost": "53.9", "rent": "28.3", "power": "149.9"},
+    {"name": "런던", "country": "영국", "cost": "83.5", "rent": "61.3", "power": "156.6"},
+    {"name": "파리", "country": "프랑스", "cost": "73.5", "rent": "38.2", "power": "138.7"},
+    {"name": "베를린", "country": "독일", "cost": "68.6", "rent": "32.0", "power": "147.0"},
+    {"name": "싱가포르", "country": "싱가포르", "cost": "92.8", "rent": "68.7", "power": "121.9"},
+    {"name": "홍콩", "country": "중국", "cost": "81.0", "rent": "58.5", "power": "99.1"},
+    {"name": "두바이", "country": "아랍에미리트", "cost": "64.2", "rent": "53.2", "power": "144.2"},
+    {"name": "시드니", "country": "호주", "cost": "78.2", "rent": "53.0", "power": "125.5"},
+    {"name": "토론토", "country": "캐나다", "cost": "63.0", "rent": "33.7", "power": "154.7"},
+    {"name": "방콕", "country": "태국", "cost": "43.0", "rent": "19.3", "power": "40.1"},
+    {"name": "베이징", "country": "중국", "cost": "38.0", "rent": "19.4", "power": "120.7"}
+  ]
+}
