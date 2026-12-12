@@ -603,6 +603,9 @@ footer .cr{margin-left:auto;padding-left:8px}
 .col-next h4{margin:6px 0 0;font-size:14.5px;font-weight:800;line-height:1.4}
 .col-tags{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .col-tags a{font-size:12px;color:var(--brand)}
+@media (max-width:520px){
+  .col-art .meta .rl{display:none}
+}
 @media (max-width:420px){
   .hdr-right .pill{padding:0 10px}
 }
@@ -1961,7 +1964,7 @@ async function renderColumn(slug) {
     ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ''}
     <div class="meta">
       <b>${esc(c.author || op.name || 'INTnews 운영자')}</b>
-      ${c.role ? `<span>${esc(c.role)}</span>` : ''}
+      ${c.role ? `<span class="rl">${esc(c.role)}</span>` : ''}
       <span>${esc(colDay(c.publishedAt))} 발행</span>
       ${c.readMinutes ? `<span>${c.readMinutes}분 읽기</span>` : ''}
     </div>
