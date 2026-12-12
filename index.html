@@ -552,6 +552,57 @@ footer .cr{margin-left:auto;padding-left:8px}
 @media (max-width:1023px){
   .feat-card{flex-basis:47%}
 }
+
+/* ── 운영자 칼럼 ───────────────────────────────────────── */
+.cols-hd{border-top:4px solid var(--fg);padding-top:16px;margin-top:8px}
+.cols-hd .k{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.02em}
+.cols-hd h1{margin:6px 0 8px;font-size:32px;font-weight:800;letter-spacing:-.055em}
+.cols-hd p{margin:0 0 16px;font-size:13.5px;color:var(--fg2);line-height:1.6}
+.op-card{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-left:3px solid var(--brand);background:var(--card)}
+.op-av{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.op-tx{flex:1;min-width:0}
+.op-tx .nm{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.op-tx .rl{font-size:11px;color:var(--muted);margin-top:2px}
+.op-tx p{margin:8px 0 0;font-size:12.5px;color:var(--fg2);line-height:1.65;overflow-wrap:anywhere}
+.op-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.op-chips span{font-size:10.5px;font-weight:700;color:var(--brand);border:1px solid var(--line);background:var(--bg2);padding:2px 7px;white-space:nowrap}
+.op-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:var(--muted)}
+.col-feat{display:block;padding:16px;border:1px solid var(--line);border-top:3px solid var(--brand);background:var(--card)}
+.col-feat .top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.col-feat .bdg{display:inline-flex;align-items:center;height:19px;padding:0 6px;border:1px solid var(--brand);background:var(--brand-tint);color:var(--brand);font-size:10.5px;font-weight:800}
+.col-feat .cat{color:var(--brand);font-weight:700}
+.col-feat h3{margin:9px 0 6px;font-size:21px;font-weight:800;line-height:1.32;letter-spacing:-.035em;overflow-wrap:anywhere}
+.col-feat .sub{margin:0 0 12px;font-size:13px;color:var(--fg2);line-height:1.6}
+.col-feat .q{margin:0 0 14px;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--brand);line-height:1.65}
+.col-feat .foot{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.col-feat .go{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--fg);white-space:nowrap}
+.col-list{display:flex;flex-direction:column}
+.col-item{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.col-item:last-child{border-bottom:0}
+.col-item .top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.col-item .cat{color:var(--brand);font-weight:700}
+.col-item h3{margin:6px 0 5px;font-size:16.5px;font-weight:800;line-height:1.36;letter-spacing:-.025em;overflow-wrap:anywhere}
+.col-item .sub{margin:0;font-size:12.5px;color:var(--fg2);line-height:1.6}
+.col-item .foot{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:9px;font-size:11px;color:var(--muted)}
+.col-item.saved h3:after{content:' · 저장됨';font-size:10px;color:var(--brand);font-weight:700}
+.col-art{padding:16px 0 0}
+.col-art .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--fg2);margin-bottom:14px}
+.col-art .k{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.02em}
+.col-art h1{margin:7px 0 8px;font-size:26px;font-weight:800;line-height:1.28;letter-spacing:-.05em;overflow-wrap:anywhere}
+.col-art .sub{margin:0 0 14px;font-size:14.5px;color:var(--fg2);line-height:1.6}
+.col-art .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:11.5px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.col-art .meta b{color:var(--fg2);font-weight:700}
+.col-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.col-acts button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:1px solid var(--line2);background:var(--card);font-size:12px;font-weight:600;color:var(--fg2);white-space:nowrap}
+.col-acts button.on{color:var(--brand);border-color:var(--brand);background:var(--brand-tint)}
+.col-quote{margin:20px 0;padding:16px 16px 16px 18px;border-left:3px solid var(--brand);background:var(--brand-tint);font-size:16.5px;font-weight:800;line-height:1.7;letter-spacing:-.025em;overflow-wrap:anywhere}
+.col-body p{margin:0 0 17px;font-size:15px;line-height:1.95;letter-spacing:-.01em;overflow-wrap:anywhere}
+.col-sign{margin-top:22px;padding:14px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.col-next{display:block;margin:20px 0 0;padding:14px;border:1px solid var(--line);background:var(--card)}
+.col-next .k{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.col-next h4{margin:6px 0 0;font-size:14.5px;font-weight:800;line-height:1.4}
+.col-tags{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.col-tags a{font-size:12px;color:var(--brand)}
 </style>
 </head>
 <body>
@@ -562,6 +613,7 @@ footer .cr{margin-left:auto;padding-left:8px}
     <button class="ico" id="searchBtn" aria-label="검색창 열기" title="검색창 열기"></button>
     <a class="logo" id="logo" href="#/" aria-label="INTnews 홈"></a>
     <div class="hdr-right">
+      <a class="pill ghost" id="colBtn" href="#/columns" aria-label="운영자 칼럼">칼럼</a>
       <a class="pill ghost" id="savedBtn" href="#/saved" aria-label="저장한 기사">저장</a>
       <span class="clock mono tnum" id="clock">오후 06:16</span>
     </div>
@@ -665,6 +717,7 @@ footer .cr{margin-left:auto;padding-left:8px}
     </div>
   </section>
 
+  <section class="view" id="v-columns" hidden><div class="scroll" id="columnsScroll"><div class="page" id="columnsPage"></div></div></section>
   <section class="view" id="v-article" hidden><div class="scroll" id="articleScroll"><div class="page" id="articlePage"></div></div></section>
   <section class="view" id="v-markets" hidden><div class="scroll"><div class="page" id="marketsPage"></div></div></section>
   <section class="view" id="v-insight" hidden><div class="scroll"><div class="page" id="insightPage"></div></div></section>
@@ -676,6 +729,7 @@ footer .cr{margin-left:auto;padding-left:8px}
 
 <footer id="foot">
   <a href="#/about">출처와 원칙</a>
+  <a href="#/columns">운영자 칼럼</a>
   <a href="#/saved">저장한 기사</a>
   <a href="https://github.com/v6h9r77gyn-star/intnews" target="_blank" rel="noopener">GitHub</a>
   <span class="cr">INTnews · 1차 출처 RSS와 공개 데이터로 만든 개인 뉴스 데스크. 기사 전문은 원문에서.</span>
@@ -705,6 +759,7 @@ const LS = {
    ───────────────────────────────────────────────────────────── */
 const DB = {
   home: null, feed: null, feedPromise: null, markets: null, insight: null, sources: null,
+  columns: null,
   async get(url) {
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error(url + ' ' + r.status);
@@ -742,6 +797,10 @@ async function resolveApi(path) {
     const feed = await DB.loadFeed();
     const news = feed.filter(a => a.cat === 'economy').slice(0, 10).map(slim);
     return { ...m, market: m.market || [], marketNews: news };
+  }
+  if (route === 'columns') {
+    if (!DB.columns) DB.columns = await DB.get('data/columns.json');
+    return DB.columns;
   }
   if (route === 'insight') { return DB.get('data/insight.json'); }
   if (route === 'sources') {
@@ -862,7 +921,8 @@ const ICONS = {
   check: '<path d="M20 6 9 17l-5-5"/>',
   building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M16 14h.01"/>',
   send: '<path d="M14.54 5.46 9 11l-2 6 6-2 5.46-5.54a2.83 2.83 0 0 0-4-4"/><path d="m4 20 3-3"/>',
-  list: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>'
+  list: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
 };
 function ic(name, size = 18, extra = '') {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONS[name] || ''}</svg>`;
@@ -1572,7 +1632,7 @@ window.addEventListener('resize', () => { if (S.map.built) { centerMap(); } });
 
 /* ── 라우팅 ───────────────────────────────────────────── */
 function showView(id) {
-  ['v-home', 'v-article', 'v-markets', 'v-insight', 'v-saved', 'v-about', 'v-search', 'v-stories'].forEach(v => {
+  ['v-home', 'v-article', 'v-markets', 'v-insight', 'v-saved', 'v-about', 'v-search', 'v-stories', 'v-columns'].forEach(v => {
     const el = $('#' + v); if (el) el.hidden = (v !== id);
   });
   $('#searchPanel').classList.remove('open');
@@ -1588,6 +1648,11 @@ function route() {
   if (parts[0] === 'article' && parts[1]) { S.route = 'article'; showView('v-article'); openArticle(decodeURIComponent(parts[1])); return; }
   if (parts[0] === 'markets') { S.route = 'markets'; showView('v-markets'); renderDrawerNav('markets'); renderMarkets(); return; }
   if (parts[0] === 'insight') { S.route = 'insight'; showView('v-insight'); renderDrawerNav('insight'); renderInsight(); return; }
+  if (parts[0] === 'columns') {
+    S.route = 'columns'; showView('v-columns'); renderDrawerNav('columns');
+    if (parts[1]) renderColumn(decodeURIComponent(parts[1])); else renderColumns();
+    return;
+  }
   if (parts[0] === 'saved') { S.route = 'saved'; showView('v-saved'); renderDrawerNav('saved'); renderSaved(); return; }
   if (parts[0] === 'about') { S.route = 'about'; showView('v-about'); renderDrawerNav('about'); renderAbout(); return; }
   if (parts[0] === 'search') {
@@ -1801,20 +1866,155 @@ async function renderInsight() {
     <div class="note">생활비 지수는 Numbeo(개인·언론 인용 허용) 공개 자료를, 분야별 브리핑은 INTnews가 수집한 기사 제목을 사용합니다.</div>`;
 }
 
+/* ── 운영자 칼럼 ───────────────────────────────────────── */
+let COLS = null;
+async function loadColumns() {
+  if (COLS) return COLS;
+  try { COLS = await (await fetch('api/columns')).json(); } catch (e) { COLS = null; }
+  return COLS;
+}
+const colDay = iso => String(iso || '').slice(0, 10).replace(/-/g, '.');
+function colCard(c, saved) {
+  const tags = (c.tags || []).slice(0, 3).map(t => `<span>#${esc(t)}</span>`).join('');
+  return `<a class="col-item ${saved ? 'saved' : ''}" href="#/columns/${encodeURIComponent(c.slug)}">
+    <div class="top"><span class="cat">${esc(c.category || '칼럼')}</span><span>${esc(colDay(c.publishedAt))}</span><span>·</span><span>${c.readMinutes || 3}분 읽기</span></div>
+    <h3>${esc(c.title)}</h3>
+    ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ''}
+    <div class="foot"><span>${esc(c.author || 'INTnews 운영자')}</span>${tags}</div>
+  </a>`;
+}
+function colFeat(c) {
+  return `<a class="col-feat" href="#/columns/${encodeURIComponent(c.slug)}">
+    <div class="top"><span class="bdg">대표 칼럼</span><span class="cat">${esc(c.category || '칼럼')}</span><span>${esc(colDay(c.publishedAt))}</span></div>
+    <h3>${esc(c.title)}</h3>
+    ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ''}
+    ${c.quote ? `<p class="q">“${esc(c.quote)}”</p>` : ''}
+    <div class="foot"><span>${esc(c.author || 'INTnews 운영자')}</span><span>·</span><span>${c.readMinutes || 3}분 읽기</span><span class="go">읽기 ${ic('chevR', 14)}</span></div>
+  </a>`;
+}
+async function renderColumns() {
+  const page = $('#columnsPage');
+  $('#columnsScroll').scrollTop = 0;
+  page.innerHTML = `<div class="ph"><h1>운영자 칼럼</h1><p>불러오는 중입니다…</p></div>`;
+  const d = await loadColumns();
+  if (!d || !Array.isArray(d.columns)) {
+    page.innerHTML = `<div class="ph"><h1>운영자 칼럼</h1><div class="empty">칼럼을 불러오지 못했습니다.<br><br>
+      <a href="#/" style="color:var(--brand);font-weight:700">뉴스피드로 돌아가기</a></div></div>`;
+    return;
+  }
+  const op = d.operator || {};
+  const cols = d.columns.slice().sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+  const feat = cols.find(c => c.featured) || cols[0];
+  const rest = cols.filter(c => c !== feat);
+  const saved = LS.get('colSaved', []);
+  page.innerHTML = `
+    <div class="cols-hd">
+      <div class="k">INTnews · 운영자 노트</div>
+      <h1>운영자 칼럼</h1>
+      <p>뉴스를 고르는 기준, 숫자를 읽는 순서, 원문으로 돌아가는 이유를 적습니다.</p>
+    </div>
+    <div class="op-card">
+      <div class="op-av">${ic('pen', 20)}</div>
+      <div class="op-tx">
+        <div class="nm">${esc(op.name || 'INTnews 운영자')}</div>
+        ${op.role ? `<div class="rl">${esc(op.role)}</div>` : ''}
+        ${op.bio ? `<p>${esc(op.bio)}</p>` : ''}
+        ${(op.principles || []).length ? `<div class="op-chips">${op.principles.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
+        <div class="op-meta">
+          ${op.since ? `<span>${esc(op.since)}</span>` : ''}
+          ${op.cadence ? `<span>${esc(op.cadence)}</span>` : ''}
+          <span>칼럼 ${cols.length}편</span>
+        </div>
+      </div>
+    </div>
+    ${feat ? `<div class="sec-t">대표 칼럼 <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:600">${esc(colDay(feat.publishedAt))}</span></div>
+      ${colFeat(feat)}` : ''}
+    ${rest.length ? `<div class="sec-t">칼럼 더 보기 <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:600">${rest.length}편</span></div>
+      <div class="col-list">${rest.map(c => colCard(c, saved.includes(c.slug))).join('')}</div>` : ''}
+    ${op.note ? `<div class="note">${esc(op.note)}</div>` : ''}
+    <div class="backrow"><a href="#/">${ic('arrowL', 16)} 뉴스피드로</a></div>`;
+}
+async function renderColumn(slug) {
+  const page = $('#columnsPage');
+  $('#columnsScroll').scrollTop = 0;
+  const d = await loadColumns();
+  const list = (d && Array.isArray(d.columns)) ? d.columns : [];
+  const c = list.find(x => x.slug === slug);
+  if (!c) {
+    page.innerHTML = `<div class="ph"><h1>운영자 칼럼</h1><div class="empty">칼럼을 찾지 못했습니다.<br><br>
+      <a href="#/columns" style="color:var(--brand);font-weight:700">칼럼 목록으로</a></div></div>`;
+    return;
+  }
+  const op = d.operator || {};
+  const next = list[list.indexOf(c) + 1] || null;
+  const saved = LS.get('colSaved', []).includes(slug);
+  page.innerHTML = `<div class="col-art">
+    <a class="back" href="#/columns">${ic('arrowL', 15)} 칼럼 목록</a>
+    <div class="k">${esc(c.category || '칼럼')}</div>
+    <h1>${esc(c.title)}</h1>
+    ${c.subtitle ? `<p class="sub">${esc(c.subtitle)}</p>` : ''}
+    <div class="meta">
+      <b>${esc(c.author || op.name || 'INTnews 운영자')}</b>
+      ${c.role ? `<span>${esc(c.role)}</span>` : ''}
+      <span>${esc(colDay(c.publishedAt))} 발행</span>
+      ${c.readMinutes ? `<span>${c.readMinutes}분 읽기</span>` : ''}
+    </div>
+    <div class="col-acts">
+      <button id="colSave" class="${saved ? 'on' : ''}">${ic('star', 14)} ${saved ? '저장됨' : '저장'}</button>
+      <button id="colShare">${ic('share', 14)} 공유</button>
+      <button id="colCopy">${ic('copy', 14)} 주소 복사</button>
+    </div>
+    ${c.quote ? `<blockquote class="col-quote">“${esc(c.quote)}”</blockquote>` : ''}
+    <div class="col-body">${(c.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    ${(c.tags || []).length ? `<div class="col-tags">${c.tags.map(t => `<a href="#/search?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>` : ''}
+    ${op.note ? `<div class="col-sign">${esc(op.name || 'INTnews 운영자')} — ${esc(op.note)}</div>` : ''}
+    ${next ? `<a class="col-next" href="#/columns/${encodeURIComponent(next.slug)}"><div class="k">다음 칼럼</div><h4>${esc(next.title)}</h4></a>` : ''}
+    <div class="backrow"><a href="#/columns">${ic('arrowL', 16)} 칼럼 목록으로</a></div>
+  </div>`;
+  const shareURL = location.origin + location.pathname + '#/columns/' + encodeURIComponent(slug);
+  const showLink = (title) => openSheet(title, `<div style="padding:4px 0 14px">
+    <div style="font-size:12px;color:var(--fg2);margin-bottom:8px">아래 주소를 길게 눌러 복사할 수 있습니다.</div>
+    <div style="font-size:13px;line-height:1.6;word-break:break-all;color:var(--fg);user-select:text;-webkit-user-select:text;background:var(--card);border:1px solid var(--line);padding:10px">${esc(shareURL)}</div>
+    <button class="it" onclick="document.getElementById('sheetWrap').classList.remove('on')">닫기</button></div>`);
+  $('#colSave').onclick = () => {
+    const arr = LS.get('colSaved', []);
+    const k = arr.indexOf(slug);
+    if (k >= 0) arr.splice(k, 1); else arr.unshift(slug);
+    LS.set('colSaved', arr.slice(0, 60));
+    const on = k < 0;
+    $('#colSave').classList.toggle('on', on);
+    $('#colSave').innerHTML = `${ic('star', 14)} ${on ? '저장됨' : '저장'}`;
+    toast(on ? '칼럼을 저장했습니다' : '저장을 해제했습니다');
+  };
+  $('#colShare').onclick = async () => {
+    if (navigator.share) { try { await navigator.share({ title: c.title, text: c.subtitle || '', url: shareURL }); return; } catch (e) {} }
+    showLink('칼럼 공유');
+  };
+  $('#colCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(shareURL); toast('주소를 복사했습니다'); }
+    catch (e) { showLink('칼럼 주소'); }
+  };
+}
+
 /* ── 저장한 기사 ───────────────────────────────────────── */
 async function renderSaved() {
   const page = $('#savedPage');
   const slugs = LS.get('saved', []);
-  if (!slugs.length) {
-    page.innerHTML = `<div class="ph"><h1>저장한 기사</h1><p>기사 화면의 ‘저장’을 누르면 여기에 모입니다.</p></div>
+  const colSlugs = LS.get('colSaved', []);
+  let savedCols = [];
+  if (colSlugs.length) { const d = await loadColumns(); if (d && Array.isArray(d.columns)) savedCols = colSlugs.map(sl => d.columns.find(x => x.slug === sl)).filter(Boolean); }
+  if (!slugs.length && !savedCols.length) {
+    page.innerHTML = `<div class="ph"><h1>저장한 기사</h1><p>기사·칼럼 화면의 ‘저장’을 누르면 여기에 모입니다.</p></div>
       <div class="empty">아직 저장한 기사가 없습니다.</div>`;
     return;
   }
   let feed = [];
-  try { feed = await DB.loadFeed(); } catch (e) {}
+  if (slugs.length) { try { feed = await DB.loadFeed(); } catch (e) {} }
   const items = slugs.map(sl => feed.find(a => a.slug === sl)).filter(Boolean);
   page.innerHTML = `<div class="ph"><h1>저장한 기사</h1><p>${items.length}건 · 이 브라우저에만 저장됩니다.</p></div>
-    <div class="list">${items.map(a => feedRowHTML(a)).join('')}</div>`;
+    <div class="list">${items.map(a => feedRowHTML(a)).join('')}</div>
+    ${savedCols.length ? `<div class="sec-t">저장한 칼럼 <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:600">${savedCols.length}편</span></div>
+      <div class="col-list">${savedCols.map(c => colCard(c, true)).join('')}</div>` : ''}`;
 }
 
 /* ── 출처와 원칙 ───────────────────────────────────────── */
@@ -1904,6 +2104,7 @@ async function renderSearch(q) {
 function renderDrawerNav(cur) {
   const items = [
     { id: 'home', label: '뉴스피드', icon: 'news', href: '#/' },
+    { id: 'columns', label: '운영자 칼럼', icon: 'pen', href: '#/columns' },
     { id: 'saved', label: '저장한 기사', icon: 'star', href: '#/saved' },
     { id: 'markets', label: '금융', icon: 'activity', href: '#/markets' },
     { id: 'insight', label: '인사이트', icon: 'bulb', href: '#/insight' },

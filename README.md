@@ -24,6 +24,9 @@
 기사 전문은 복제하지 않는다. RSS가 준 제목·요약만 싣고 모든 기사에 원문 링크를 붙인다.
 지도 좌표는 기사에 나온 지명을 기준으로 자동 추정한다.
 
+운영자 칼럼은 `data/columns.json` 하나로 관리한다. `columns` 배열에 객체를 하나 더하면
+`#/columns` 목록과 `#/columns/<slug>` 상세가 바로 생긴다. 수집 스크립트는 이 파일을 건드리지 않는다.
+
 ## 구조
 
 ```
@@ -36,6 +39,7 @@ data/map-events.json       지도 사건 핀
 data/insight.json          도시 생활비·분야별 브리핑
 data/sources.json          수집 출처 집계
 data/trends.json           실시간/일간 트렌드
+data/columns.json          운영자 칼럼 (제목·부제·본문·인용·작성자·태그)
 scripts/update_feeds.py    수집·분류·번역·지오코딩 파이프라인
 scripts/gazetteer.py       지명 사전
 .github/workflows/update-news.yml  주기 수집 + Pages 배포
